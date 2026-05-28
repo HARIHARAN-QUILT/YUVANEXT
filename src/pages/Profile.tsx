@@ -56,22 +56,21 @@ const Profile = () => {
   const [isAvatarDialogOpen, setIsAvatarDialogOpen] = useState(false);
 
   const GENDER_LABELS: Record<Gender, string> = {
-  [Gender.MALE]: "Male",
-  [Gender.FEMALE]: "Female",
-  [Gender.OTHER]: "Other",
-};
+    [Gender.MALE]: "Male",
+    [Gender.FEMALE]: "Female",
+    [Gender.OTHER]: "Other",
+  };
 
-const MARITAL_STATUS_LABELS: Record<MaritalStatus, string> = {
-  [MaritalStatus.SINGLE]: "Single",
-  [MaritalStatus.MARRIED]: "Married",
-  [MaritalStatus.PREFER_NOT_TO_SAY]: "Prefer not to say",
-};
+  const MARITAL_STATUS_LABELS: Record<MaritalStatus, string> = {
+    [MaritalStatus.SINGLE]: "Single",
+    [MaritalStatus.MARRIED]: "Married",
+    [MaritalStatus.PREFER_NOT_TO_SAY]: "Prefer not to say",
+  };
 
   const handleImageSuccess = () => {
     refetch?.();
   };
 
-  // FIXED: Logic handles both array-based and object-based (socialLinks) deletions using targetIndex or Key
   const handleDelete = async (
     field: string,
     targetIdentifier: number | string,
@@ -83,7 +82,6 @@ const MARITAL_STATUS_LABELS: Record<MaritalStatus, string> = {
       let updatedPayload;
 
       if (field === "socialLinks" && typeof targetIdentifier === "string") {
-        // Handle object-based deletion for socialLinks
         const currentLinks = (rawData as Record<string, any>) || {};
         updatedPayload = Object.fromEntries(
           Object.entries(currentLinks).filter(
@@ -91,7 +89,6 @@ const MARITAL_STATUS_LABELS: Record<MaritalStatus, string> = {
           ),
         );
       } else if (Array.isArray(rawData)) {
-        // Handle array-based deletion using index
         updatedPayload = rawData.filter((_, idx) => idx !== targetIdentifier);
       }
 
@@ -154,8 +151,11 @@ const MARITAL_STATUS_LABELS: Record<MaritalStatus, string> = {
 
       <div className="relative h-[17.625rem] bg-gradient-to-r from-primary to-primary-foreground" />
 
-      <div className="-mt-[8.25rem] pt-0 container px-4 sm:px-6 lg:px-[7.5rem] py-4 lg:py-10">
-        <Card className="relative mb-2 min-h-[185px] h-auto border-gray-200 bg-white rounded-3xl">
+      {/* CHANGED: py-4 lg:py-10 → py-6 lg:py-12 */}
+      <div className="-mt-[8.25rem] pt-0 container px-4 sm:px-6 lg:px-[7.5rem] py-6 lg:py-12">
+
+        {/* CHANGED: mb-2 → mb-6 */}
+        <Card className="relative mb-6 min-h-[185px] h-auto border-gray-200 bg-white rounded-3xl">
           <CardContent className="p-4 sm:p-6">
             <div className="flex flex-col sm:flex-row items-start sm:items-center space-y-4 sm:space-y-0 sm:space-x-6">
               <div className="relative group">
@@ -232,8 +232,11 @@ const MARITAL_STATUS_LABELS: Record<MaritalStatus, string> = {
           </CardContent>
         </Card>
 
-        <div className="grid grid-cols-1 lg:grid-cols-4 gap-2">
-          <div className="lg:col-span-1 mb-4 lg:mb-0">
+        {/* CHANGED: gap-2 → gap-6 */}
+        <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
+
+          {/* CHANGED: mb-4 lg:mb-0 → mb-6 lg:mb-0 */}
+          <div className="lg:col-span-1 mb-6 lg:mb-0">
             <Card className="rounded-3xl border-gray-200">
               <CardContent className="p-6">
                 <h3 className="font-semibold text-lg mb-4">Quick Links</h3>
@@ -328,7 +331,9 @@ const MARITAL_STATUS_LABELS: Record<MaritalStatus, string> = {
             </Card>
           </div>
 
-          <div className="lg:col-span-3 space-y-2">
+          {/* CHANGED: space-y-2 → space-y-6 */}
+          <div className="lg:col-span-3 space-y-6">
+
             {/* Profile Summary */}
             <Card className="rounded-3xl border-gray-200">
               <CardContent className="p-6">
@@ -354,7 +359,7 @@ const MARITAL_STATUS_LABELS: Record<MaritalStatus, string> = {
               </CardContent>
             </Card>
 
-            {/* Completed Courses - FIXED index passing */}
+            {/* Completed Courses */}
             <Card className="rounded-3xl border-gray-200">
               <CardContent className="p-6">
                 <div className="flex items-center justify-between mb-4">
@@ -447,7 +452,7 @@ const MARITAL_STATUS_LABELS: Record<MaritalStatus, string> = {
               </CardContent>
             </Card>
 
-            {/* Education - FIXED index passing */}
+            {/* Education */}
             <Card className="rounded-3xl border-gray-200">
               <CardContent className="p-6">
                 <div className="flex items-center justify-between mb-4">
@@ -504,7 +509,7 @@ const MARITAL_STATUS_LABELS: Record<MaritalStatus, string> = {
               </CardContent>
             </Card>
 
-            {/* Projects - FIXED index passing */}
+            {/* Projects */}
             <Card className="rounded-3xl border-gray-200">
               <CardContent className="p-6">
                 <div className="flex items-center justify-between mb-4">
@@ -584,7 +589,7 @@ const MARITAL_STATUS_LABELS: Record<MaritalStatus, string> = {
               </CardContent>
             </Card>
 
-            {/* Internships - FIXED index passing */}
+            {/* Internships */}
             <Card className="rounded-3xl border-gray-200">
               <CardContent className="p-6">
                 <div className="flex items-center justify-between mb-4">
@@ -691,12 +696,17 @@ const MARITAL_STATUS_LABELS: Record<MaritalStatus, string> = {
                       Personal
                     </p>
                     <p className="font-medium">
-                        {/* Map the enum to a label, or fallback to "Not specified" */}
-                        {profileData?.gender ? GENDER_LABELS[profileData.gender as Gender] : "Not specified"}
-                        {", "}
-                        {profileData?.maritalStatus ? MARITAL_STATUS_LABELS[profileData.maritalStatus as MaritalStatus] : "Single"}
-                      </p>             
-                      </div>
+                      {profileData?.gender
+                        ? GENDER_LABELS[profileData.gender as Gender]
+                        : "Not specified"}
+                      {", "}
+                      {profileData?.maritalStatus
+                        ? MARITAL_STATUS_LABELS[
+                            profileData.maritalStatus as MaritalStatus
+                          ]
+                        : "Single"}
+                    </p>
+                  </div>
                   <div>
                     <p className="text-sm text-muted-foreground mb-1">
                       Career Break
@@ -727,7 +737,7 @@ const MARITAL_STATUS_LABELS: Record<MaritalStatus, string> = {
               </CardContent>
             </Card>
 
-            {/* Languages Section - FIXED index logic */}
+            {/* Languages */}
             <Card className="rounded-3xl border-gray-200">
               <CardContent className="p-6">
                 <div className="flex items-center justify-between mb-4">
@@ -800,7 +810,7 @@ const MARITAL_STATUS_LABELS: Record<MaritalStatus, string> = {
               </CardContent>
             </Card>
 
-            {/* Links Section - FIXED Object key deletion */}
+            {/* Links */}
             <Card className="rounded-3xl border-gray-200">
               <CardContent className="p-6">
                 <div className="flex items-center justify-between mb-6">
@@ -844,8 +854,8 @@ const MARITAL_STATUS_LABELS: Record<MaritalStatus, string> = {
                           {link.platform}
                         </p>
                         <div className="flex-1 px-4 py-2 border border-gray-200 rounded-2xl bg-white">
-                          <a
-                            href={link.url}
+                          
+                            <a href={link.url}
                             target="_blank"
                             rel="noopener noreferrer"
                             className="text-blue-500 hover:underline truncate text-sm block"
@@ -871,6 +881,7 @@ const MARITAL_STATUS_LABELS: Record<MaritalStatus, string> = {
                 </div>
               </CardContent>
             </Card>
+
           </div>
         </div>
       </div>
